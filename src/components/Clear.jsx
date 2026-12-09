@@ -1,6 +1,6 @@
-function Clear({ deleteIsDone }) {
+function Clear({ deleteIsDone, disabled }) {
   return (
-    <button type="button" onClick={deleteIsDone}>
+    <button type="button" onClick={deleteIsDone} disabled={disabled}>
       clear is done task
     </button>
   );

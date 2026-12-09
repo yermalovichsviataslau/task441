@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-function Task({ task, deleteTask, isDoneChecked, editTitle }) {
+function Task({ task, deleteTask, isDoneChecked, editTitle, disabled }) {
   const [isEdit, setIsEdit] = useState(false);
   const [editText, setEditText] = useState(task.title)
   const handleDownEnter =(e)=>{
@@ -14,16 +14,20 @@ function Task({ task, deleteTask, isDoneChecked, editTitle }) {
     <div className="task">
       <input
         type="checkbox"
-        checked={task.isDone}
+        checked={task.completed}
         onChange={() => isDoneChecked(task.id)}
       />
       {isEdit ? (
-        <input value={editText} onChange={e => setEditText(e.target.value)} onKeyDown={handleDownEnter}/>
+        <input
+          value={editText}
+          onChange={(e) => setEditText(e.target.value)}
+          onKeyDown={handleDownEnter}
+        />
       ) : (
-        <p className={task.isDone ? "active" : ""}>{task.title}</p>
+        <p className={task.completed ? "active" : ""}>{task.title}</p>
       )}
-      <button onClick={() => setIsEdit((isEdit) => !isEdit)}>edit</button>
-      <button onClick={() => deleteTask(task.id)}>delete</button>
+      <button onClick={() => setIsEdit((isEdit) => !isEdit)} disabled={disabled}>edit</button>
+      <button onClick={() => deleteTask(task.id)} disabled={disabled}>delete</button>
     </div>
   );
 }

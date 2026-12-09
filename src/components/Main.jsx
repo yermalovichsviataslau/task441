@@ -13,8 +13,6 @@ function Main() {
 
   useEffect(() => {
     const getAllTask = async () => {
-      if (isSubmitting) return;
-      setIsSubmitting(true);
       try {
         const response = await fetch(
           "https://todo-redev.onrender.com/api/todos",
@@ -31,7 +29,6 @@ function Main() {
         console.log(error);
       } finally {
         setLoading(false);
-        setIsSubmitting(false);
       }
     };
 

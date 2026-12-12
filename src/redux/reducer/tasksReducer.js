@@ -5,12 +5,7 @@ const initialValue = {
 const tasksReducer = (store = initialValue, action) => {
   switch (action.type) {
     case "add":
-      return { ...store, value: [...store.value, {
-        id: crypto.randomUUID(),
-        title: action.payload,
-        isDone: false
-
-      }] };
+      return { ...store, value: [...store.value, action.payload] };
     case "delete":
       return { ...store, value: store.value.filter(item => item.id !== action.payload) };
     case "deleteAllIsDone":

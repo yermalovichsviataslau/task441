@@ -1,10 +1,13 @@
-import { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { changeTextAction, resetTextAction } from "../redux/actions/inputTextAction";
+import { addTasksAction } from "../redux/actions/tasksActions";
 
-function InputTask({ setTasks }) {
-  const [value, setValue] = useState("");
+function InputTask() {
+  const dispatch = useDispatch()
+  const { value } = useSelector((store) => store.text);
 
   const handleChange = (e) => {
-    setValue(e.target.value);
+    dispatch(changeTextAction(e))
   };
 
   const handleClick = () => {
@@ -12,15 +15,8 @@ function InputTask({ setTasks }) {
     if (trimmed.length == 0) {
       alert("поле ввода не может быть пустым и состоящим из пробелов");
     } else {
-      setTasks((tasks) => [
-        ...tasks,
-        {
-          id: crypto.randomUUID(),
-          title: trimmed,
-          isDone: false,
-        },
-      ]);
-      setValue("");
+      dispatch(addTasksAction(value))
+      dispatch(resetTextAction())
     }
   };
 

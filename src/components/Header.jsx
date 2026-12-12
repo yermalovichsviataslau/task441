@@ -1,7 +1,5 @@
-function Header(){
-  return(
-    <h1>ToDoList</h1>
-  )
+function Header() {
+  return <h1>ToDoList</h1>;
 }
 
-export default Header
+export default Header;
